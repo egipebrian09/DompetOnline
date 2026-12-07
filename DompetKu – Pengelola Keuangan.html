@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DompetKu – Pengelola Keuangan</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>💜 <span>DompetKu</span></h1>
+        <div class="sub">Catat pemasukan &amp; pengeluaran, pantau saldo, unduh ke Excel.</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="theme" title="Ganti tema">🌓</button>
+        <button class="btn" id="export">⬇ Unduh Excel</button>
+      </div>
+    </header>
+    <section class="grid stats">
+      <div class="card stat bal"><small>Saldo</small><b id="sBal">Rp 0</b></div>
+      <div class="card stat in"><small>Pemasukan</small><b id="sIn">Rp 0</b></div>
+      <div class="card stat out"><small>Pengeluaran</small><b id="sOut">Rp 0</b></div>
+      <div class="card stat"><small>Tingkat tabungan</small><b id="sRate">0%</b>
+        <div class="bar">
+          <div id="rateBar"></div>
+        </div>
+      </div>
+    </section>
+    <section class="grid main">
+      <div class="grid">
+        <form class="card" id="form" onsubmit="return false">
+          <h2>Tambah Transaksi</h2>
+          <div class="seg">
+            <button type="button" class="on o" data-t="o">Pengeluaran</button>
+            <button type="button" data-t="i">Pemasukan</button>
+          </div>
+          <label for="desc">Keterangan</label>
+          <input id="desc" placeholder="mis. Makan siang" maxlength="60">
+          <label for="amount">Jumlah (Rp)</label>
+          <input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="25000">
+          <label for="cat">Kategori</label>
+          <select id="cat"></select>
+          <label for="date">Tanggal</label>
+          <input id="date" type="date">
+          <button class="btn add" id="add" type="button">＋ Simpan</button>
+        </form>
+        <div class="card">
+          <h2>Pengeluaran per Kategori</h2>
+          <div class="donutbox">
+            <div class="donut" id="donut"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Riwayat Transaksi</h2>
+        <div class="toolbar">
+          <input id="q" placeholder="🔍 Cari...">
+          <select id="fType">
+            <option value="">Semua jenis</option>
+            <option value="i">Pemasukan</option>
+            <option value="o">Pengeluaran</option>
+          </select>
+          <input id="fMonth" type="month">
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+</body>
+<script src="script.js"></script>
+</html>
